@@ -68,6 +68,42 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Packages',
+          items: [
+            { label: 'Browser Package', slug: 'packages/browser' },
+            { label: 'Coordination Service', slug: 'packages/service' },
+            { label: 'Fixer', slug: 'packages/fixer' },
+            { label: 'Dashboard', slug: 'packages/dashboard' },
+          ],
+        },
+        {
+          label: 'API Reference',
+          items: [
+            { label: 'Browser API', slug: 'api/browser-api' },
+            { label: 'Types', slug: 'api/types' },
+            { label: 'Service HTTP API', slug: 'api/service-api' },
+          ],
+        },
+        {
+          label: 'Guides',
+          items: [
+            { label: 'Migrating from Playwright', slug: 'guides/migrating-from-playwright' },
+            { label: 'CI/CD Integration', slug: 'guides/ci-cd-integration' },
+            { label: 'Debugging Failures', slug: 'guides/debugging-failures' },
+            { label: 'Cost Management', slug: 'guides/cost-management' },
+            { label: 'Best Practices', slug: 'guides/best-practices' },
+          ],
+        },
+        {
+          label: 'Examples',
+          items: [
+            { label: 'Basic Scraper', slug: 'examples/basic-scraper' },
+            { label: 'Login Flow', slug: 'examples/login-flow' },
+            { label: 'Scheduled Scraper', slug: 'examples/scheduled-scraper' },
+            { label: 'End-to-End Demo', slug: 'examples/chaos-demo' },
+          ],
+        },
+        {
           label: 'Reference',
           items: [
             { label: 'Configuration', slug: 'reference/configuration' },

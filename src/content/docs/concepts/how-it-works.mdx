@@ -53,10 +53,10 @@ in a sandbox:
 
 1. **Download** the evidence bundle.
 2. **Clone** the target repo (shallow, blob-filtered, 10-minute timeout).
-3. **Run the agent** — the Claude Agent SDK with `Read`, `Edit`, `Bash`,
-   `Glob`, and `Grep` tools, confined to the job's working directory. The
-   agent reads the captured DOM, the action log, and your source, then edits
-   the code.
+3. **Run the agent** — the Claude Agent SDK with `Read`, `Edit`, `Glob`, and
+   `Grep` tools (no `Bash`, deliberately), confined to the job's working
+   directory. The agent reads the captured DOM, the action log, and your
+   source, then edits the code.
 4. **Confidence gate** — the agent must conclude with an explicit verdict:
    `FIX_OUTCOME: FIXED` or `FIX_OUTCOME: CANNOT_FIX`. No confident verdict, no
    PR.

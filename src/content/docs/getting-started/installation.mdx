@@ -11,23 +11,33 @@ capture and diagnostics work locally without the stack.
 
 ## 1. The browser package
 
+The package is distributed from its public GitHub repo,
+[nawaaz-korvol/autowright-browser](https://github.com/nawaaz-korvol/autowright-browser).
+It installs under the name `@autowright/browser`, so imports look the same as
+they will when it reaches npm.
+
 <Tabs>
   <TabItem label="npm">
     ```bash
-    npm install @autowright/browser playwright
+    npm install github:nawaaz-korvol/autowright-browser playwright
     ```
   </TabItem>
   <TabItem label="pnpm">
     ```bash
-    pnpm add @autowright/browser playwright
+    pnpm add github:nawaaz-korvol/autowright-browser playwright
     ```
   </TabItem>
   <TabItem label="yarn">
     ```bash
-    yarn add @autowright/browser playwright
+    yarn add nawaaz-korvol/autowright-browser playwright
     ```
   </TabItem>
 </Tabs>
+
+:::note
+The package ships TypeScript source. Run your scripts with
+[tsx](https://tsx.is) (as this documentation does), ts-node, or a bundler.
+:::
 
 Install a browser binary if you haven't already:
 
