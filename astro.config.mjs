@@ -25,7 +25,7 @@ export default defineConfig({
         github: 'https://github.com/nawaaz-korvol/autowright-v3',
       },
       editLink: {
-        baseUrl: 'https://github.com/nawaaz-korvol/autowright-v3/edit/main/apps/website/',
+        baseUrl: 'https://github.com/nawaaz-korvol/autowright-website/edit/main/',
       },
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 4 },
       components: {
