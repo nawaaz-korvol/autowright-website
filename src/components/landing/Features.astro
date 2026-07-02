@@ -1,0 +1,61 @@
+---
+import FeatureCard from './FeatureCard.astro';
+
+const features = [
+  {
+    title: 'One-Line Integration',
+    description:
+      'Swap one import and keep writing plain Playwright. No framework, no step DSL, no rewrite of your existing scripts.',
+    icon: 'code',
+  },
+  {
+    title: 'Full-Context Capture',
+    description:
+      'Every run invisibly records actions, screenshots, DOM snapshots, network requests, and console logs — bundled as evidence when something fails.',
+    icon: 'camera',
+  },
+  {
+    title: 'AI Fixes as Pull Requests',
+    description:
+      'A Claude-powered agent clones your repo, reasons over the captured evidence, and opens a real PR with the fix for you to review.',
+    icon: 'git-branch',
+  },
+  {
+    title: 'Never Blocks Your Script',
+    description:
+      'Errors are re-thrown, never swallowed, and fixing happens out-of-band. A confident fix becomes a PR; anything else becomes triage with evidence attached.',
+    icon: 'shield-check',
+  },
+  {
+    title: 'Smart Error Classification',
+    description:
+      'Failures are classified — broken selectors, timeouts, network errors, bad credentials — and deduplicated by hash so one incident means one fix.',
+    icon: 'sparkles',
+  },
+  {
+    title: 'Cost Transparency',
+    description:
+      'Every fix reports its real AI spend — dollars, tokens, and turns — on the dashboard and in Slack. No surprise bills.',
+    icon: 'file-type',
+  },
+];
+---
+
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+        Everything You Need for
+        <span class="text-indigo-400">Self-Healing Automation</span>
+      </h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        Capture, diagnosis, and AI-powered fixing work together to keep your
+        Playwright scripts running.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {features.map((feature) => <FeatureCard {...feature} />)}
+    </div>
+  </div>
+</section>

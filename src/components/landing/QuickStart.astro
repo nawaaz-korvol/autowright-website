@@ -1,0 +1,78 @@
+---
+---
+
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+        Get Started in Minutes
+      </h2>
+      <p class="text-gray-400 text-lg">
+        One package in your script, one stack to run the healing service.
+      </p>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-6">
+      <!-- Step 1 -->
+      <div class="flex gap-4">
+        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center font-bold text-sm">
+          1
+        </div>
+        <div class="flex-1">
+          <h3 class="font-semibold mb-2">Install the browser package</h3>
+          <div class="rounded-lg bg-gray-900 border border-gray-800 p-4 overflow-x-auto">
+            <code class="text-sm text-green-400">npm install @autowright/browser playwright</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="flex gap-4">
+        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center font-bold text-sm">
+          2
+        </div>
+        <div class="flex-1">
+          <h3 class="font-semibold mb-2">Change one import in your script</h3>
+          <div class="rounded-lg bg-gray-900 border border-gray-800 p-4 overflow-x-auto">
+            <code class="text-sm text-green-400">import {'{ chromium }'} from '@autowright/browser';</code>
+          </div>
+          <p class="text-gray-500 text-sm mt-2">Add the <code class="text-gray-400">autowright</code> config block to <code class="text-gray-400">launch()</code> — the rest of your Playwright code is untouched.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="flex gap-4">
+        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center font-bold text-sm">
+          3
+        </div>
+        <div class="flex-1">
+          <h3 class="font-semibold mb-2">Run the healing stack</h3>
+          <div class="rounded-lg bg-gray-900 border border-gray-800 p-4 overflow-x-auto">
+            <code class="text-sm text-green-400">docker compose up service fixer minio</code>
+          </div>
+          <p class="text-gray-500 text-sm mt-2">The service coordinates failures; the fixer turns them into pull requests.</p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="flex gap-4 opacity-75">
+        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center font-bold text-sm">
+          +
+        </div>
+        <div class="flex-1">
+          <h3 class="font-semibold mb-2">Break something — get a PR</h3>
+          <div class="rounded-lg bg-gray-900 border border-gray-800 p-4 overflow-x-auto">
+            <code class="text-sm text-green-400">ANTHROPIC_API_KEY=… GITHUB_TOKEN=… SLACK_WEBHOOK_URL=…</code>
+          </div>
+          <p class="text-gray-500 text-sm mt-2">With these set, failed runs come back as reviewable pull requests with Slack notifications and per-fix cost.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="/getting-started/quick-start/" class="text-indigo-400 hover:text-indigo-300 font-medium transition-colors">
+        View full getting started guide →
+      </a>
+    </div>
+  </div>
+</section>

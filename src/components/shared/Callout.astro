@@ -1,0 +1,39 @@
+---
+type CalloutType = 'note' | 'tip' | 'warning' | 'danger';
+type IconType = 'info' | 'lightbulb' | 'alert-triangle' | 'alert-circle';
+
+interface Props {
+  type?: CalloutType;
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+
+const config: Record<CalloutType, { icon: IconType; bg: string; border: string; iconColor: string }> = {
+  note: { icon: 'info', bg: 'bg-blue-500/10', border: 'border-blue-500', iconColor: 'text-blue-500' },
+  tip: { icon: 'lightbulb', bg: 'bg-green-500/10', border: 'border-green-500', iconColor: 'text-green-500' },
+  warning: { icon: 'alert-triangle', bg: 'bg-amber-500/10', border: 'border-amber-500', iconColor: 'text-amber-500' },
+  danger: { icon: 'alert-circle', bg: 'bg-red-500/10', border: 'border-red-500', iconColor: 'text-red-500' },
+};
+
+const { icon, bg, border, iconColor } = config[type];
+
+const icons: Record<IconType, string> = {
+  info: '&#9432;',
+  lightbulb: '&#128161;',
+  'alert-triangle': '&#9888;',
+  'alert-circle': '&#9888;',
+};
+---
+
+<aside class={`callout ${bg} ${border} border-l-4 rounded-r-lg p-4 my-4`}>
+  <div class="flex items-start gap-3">
+    <span class={`callout-icon text-lg ${iconColor}`} aria-hidden="true" set:html={icons[icon]} />
+    <div class="flex-1">
+      {title && <strong class="block mb-1">{title}</strong>}
+      <div class="callout-content">
+        <slot />
+      </div>
+    </div>
+  </div>
+</aside>

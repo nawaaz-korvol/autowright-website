@@ -1,0 +1,84 @@
+---
+---
+
+<section class="py-24 bg-gray-900/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+        See It In Action
+      </h2>
+      <p class="text-gray-400 text-lg">
+        You write plain Playwright. Autowright handles what happens when it breaks.
+      </p>
+    </div>
+
+    <div class="max-w-4xl mx-auto" x-data="{ activeTab: 'script' }">
+      <!-- Tabs -->
+      <div class="flex border-b border-gray-800 mb-0">
+        <button
+          @click="activeTab = 'script'"
+          :class="activeTab === 'script' ? 'border-indigo-500 text-white' : 'border-transparent text-gray-400 hover:text-gray-300'"
+          class="px-6 py-3 border-b-2 font-medium transition-colors"
+        >
+          Your Script
+        </button>
+        <button
+          @click="activeTab = 'fix'"
+          :class="activeTab === 'fix' ? 'border-indigo-500 text-white' : 'border-transparent text-gray-400 hover:text-gray-300'"
+          class="px-6 py-3 border-b-2 font-medium transition-colors"
+        >
+          When It Breaks
+        </button>
+      </div>
+
+      <!-- Script Example -->
+      <div x-show="activeTab === 'script'" class="rounded-b-xl border border-t-0 border-gray-800 bg-gray-950 overflow-hidden">
+        <pre class="p-6 overflow-x-auto text-sm leading-relaxed"><code><span class="text-gray-500">// Plain Playwright — one import change, one config block</span>
+<span class="text-purple-400">import</span> {'{'} chromium {'}'} <span class="text-purple-400">from</span> <span class="text-green-400">'@autowright/browser'</span>;
+
+<span class="text-purple-400">const</span> browser = <span class="text-purple-400">await</span> chromium.<span class="text-yellow-400">launch</span>({'{'}
+  headless: <span class="text-orange-400">true</span>,
+  autowright: {'{'}
+    scriptId: <span class="text-green-400">'portal-login'</span>,
+    serviceUrl: <span class="text-green-400">'http://localhost:4400'</span>,
+    repoUrl: <span class="text-green-400">'https://github.com/your-org/scrapers'</span>,
+    scriptPath: <span class="text-green-400">'src/portal-login.ts'</span>,
+    capture: {'{'} screenshotCount: <span class="text-orange-400">3</span>, dom: <span class="text-orange-400">true</span>, network: <span class="text-orange-400">true</span> {'}'},
+  {'}'},
+{'}'});
+
+<span class="text-purple-400">const</span> page = <span class="text-purple-400">await</span> browser.<span class="text-yellow-400">newPage</span>();
+<span class="text-purple-400">await</span> page.<span class="text-yellow-400">goto</span>(<span class="text-green-400">'https://portal.example.com/login'</span>);
+<span class="text-purple-400">await</span> page.<span class="text-yellow-400">fill</span>(<span class="text-green-400">'#username'</span>, process.env.PORTAL_USER!);
+<span class="text-purple-400">await</span> page.<span class="text-yellow-400">fill</span>(<span class="text-green-400">'#password'</span>, process.env.PORTAL_PASS!);
+<span class="text-purple-400">await</span> page.<span class="text-yellow-400">locator</span>(<span class="text-green-400">'#login-btn'</span>).<span class="text-yellow-400">click</span>();
+<span class="text-purple-400">await</span> browser.<span class="text-yellow-400">close</span>();
+
+<span class="text-gray-500">// Every action, request, console line, and screenshot is</span>
+<span class="text-gray-500">// captured invisibly. Your code stays 100% Playwright.</span></code></pre>
+      </div>
+
+      <!-- Fix Pipeline Example -->
+      <div x-show="activeTab === 'fix'" x-cloak class="rounded-b-xl border border-t-0 border-gray-800 bg-gray-950 overflow-hidden">
+        <pre class="p-6 overflow-x-auto text-sm leading-relaxed"><code><span class="text-gray-500">// The site changed. Your selector broke. Here's what happens:</span>
+
+<span class="text-red-400">✗</span> locator(<span class="text-green-400">'#login-btn'</span>).click() <span class="text-red-400">— TimeoutError</span>
+
+<span class="text-indigo-400">autowright</span> classified error      <span class="text-yellow-400">SELECTOR_NOT_FOUND</span>
+<span class="text-indigo-400">autowright</span> captured evidence     3 screenshots · DOM · network · console
+<span class="text-indigo-400">autowright</span> uploaded bundle       portal-login/a1b2c3d4.tar.gz
+<span class="text-indigo-400">autowright</span> reported to service   deduped by error hash · queued
+
+<span class="text-purple-400">fixer</span>      cloned repo            github.com/your-org/scrapers
+<span class="text-purple-400">fixer</span>      agent analyzed DOM     found <span class="text-green-400">'#signin-button'</span> replaced <span class="text-green-400">'#login-btn'</span>
+<span class="text-purple-400">fixer</span>      verdict                <span class="text-green-400">FIX_OUTCOME: FIXED</span>
+
+<span class="text-green-400">✓</span> Pull request opened    <span class="text-green-400">fix: update login selector for portal redesign</span>
+<span class="text-green-400">✓</span> Slack notified         cost <span class="text-orange-400">$0.09</span> · 6 turns · 48s
+
+<span class="text-gray-500">// You review the PR against the live site and merge.</span>
+<span class="text-gray-500">// No confident fix? You get triage + evidence instead — never silence.</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>

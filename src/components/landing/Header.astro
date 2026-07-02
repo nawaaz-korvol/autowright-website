@@ -1,0 +1,83 @@
+---
+import Button from '../shared/Button.astro';
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-gray-800/50 backdrop-blur-xl bg-gray-950/80">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2">
+        <svg class="h-8 w-auto" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#logo-gradient)"/>
+          <path d="M8 16L14 10L20 16L14 22L8 16Z" fill="white" fill-opacity="0.9"/>
+          <path d="M14 16L20 10L26 16L20 22L14 16Z" fill="white" fill-opacity="0.6"/>
+          <defs>
+            <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="font-semibold text-lg">Autowright</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="/getting-started/introduction/" class="text-gray-300 hover:text-white transition-colors">
+          Docs
+        </a>
+        <a href="/concepts/how-it-works/" class="text-gray-300 hover:text-white transition-colors">
+          How It Works
+        </a>
+        <a href="https://github.com/nawaaz-korvol/autowright-v3" class="text-gray-300 hover:text-white transition-colors">
+          GitHub
+        </a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:flex items-center gap-4">
+        <Button href="/getting-started/quick-start/" variant="primary" size="sm">
+          Get Started
+        </Button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        class="md:hidden p-2 text-gray-400 hover:text-white"
+        aria-label="Toggle menu"
+        x-data
+        @click="$dispatch('toggle-mobile-menu')"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div
+    x-data="{ open: false }"
+    @toggle-mobile-menu.window="open = !open"
+    x-show="open"
+    x-cloak
+    class="md:hidden border-t border-gray-800 bg-gray-950"
+  >
+    <div class="px-4 py-4 space-y-4">
+      <a href="/getting-started/introduction/" class="block text-gray-300 hover:text-white transition-colors">
+        Docs
+      </a>
+      <a href="/concepts/how-it-works/" class="block text-gray-300 hover:text-white transition-colors">
+        How It Works
+      </a>
+      <a href="https://github.com/nawaaz-korvol/autowright-v3" class="block text-gray-300 hover:text-white transition-colors">
+        GitHub
+      </a>
+      <div class="pt-4">
+        <Button href="/getting-started/quick-start/" variant="primary" size="sm" class="w-full">
+          Get Started
+        </Button>
+      </div>
+    </div>
+  </div>
+</header>

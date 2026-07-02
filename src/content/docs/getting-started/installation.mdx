@@ -1,0 +1,72 @@
+---
+title: Installation
+description: Install the Autowright browser package and stand up the healing service.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Autowright has two halves: a **package in your script** and a **service stack**
+that turns failures into pull requests. You can install the package alone —
+capture and diagnostics work locally without the stack.
+
+## 1. The browser package
+
+<Tabs>
+  <TabItem label="npm">
+    ```bash
+    npm install @autowright/browser playwright
+    ```
+  </TabItem>
+  <TabItem label="pnpm">
+    ```bash
+    pnpm add @autowright/browser playwright
+    ```
+  </TabItem>
+  <TabItem label="yarn">
+    ```bash
+    yarn add @autowright/browser playwright
+    ```
+  </TabItem>
+</Tabs>
+
+Install a browser binary if you haven't already:
+
+```bash
+npx playwright install chromium
+```
+
+`@autowright/browser` re-exports all Playwright types, so it can be your only
+browser import.
+
+## 2. The healing stack
+
+The service, fixer, and artifact storage run as containers:
+
+```bash
+git clone https://github.com/nawaaz-korvol/autowright-v3
+cd autowright-v3
+cp .env.example .env   # fill in your keys
+docker compose up service fixer minio minio-init
+```
+
+For fixes to become pull requests, the fixer needs three credentials in `.env`:
+
+| Variable | Purpose |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | Powers the fixing agent (Claude Agent SDK) |
+| `GITHUB_TOKEN` | Lets the fixer clone your repo and open PRs |
+| `SLACK_WEBHOOK_URL` | Optional — fix notifications with cost breakdowns |
+
+See [Environment Variables](/reference/environment-variables/) for the full
+list and [Self-Hosting](/reference/self-hosting/) for the complete stack —
+including the dashboard and Tilt-based local development.
+
+## 3. Verify
+
+With the stack up, the service answers on port `4400`:
+
+```bash
+curl http://localhost:4400/api/stats
+```
+
+Now wire up your first script in the [Quick Start](/getting-started/quick-start/).

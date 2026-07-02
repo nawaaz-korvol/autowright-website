@@ -1,0 +1,19 @@
+---
+import Landing from '../layouts/Landing.astro';
+import Hero from '../components/landing/Hero.astro';
+import Features from '../components/landing/Features.astro';
+import CodeExamples from '../components/landing/CodeExamples.astro';
+import QuickStart from '../components/landing/QuickStart.astro';
+import CTA from '../components/landing/CTA.astro';
+---
+
+<Landing
+  title="Autowright - Self-Healing Browser Automation"
+  description="Change one import in your Playwright script. When it breaks, Autowright captures the evidence, diagnoses the failure, and opens a pull request with the fix."
+>
+  <Hero />
+  <Features />
+  <CodeExamples />
+  <QuickStart />
+  <CTA />
+</Landing>

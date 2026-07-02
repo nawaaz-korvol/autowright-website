@@ -1,0 +1,15 @@
+---
+// Re-export Starlight's ThemeSelect with dark default
+import StarlightThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+type Props = Parameters<typeof StarlightThemeSelect>[0];
+const props = Astro.props as Props;
+---
+
+<StarlightThemeSelect {...props} />
+
+<script>
+  // Set dark as default if no preference saved
+  if (!localStorage.getItem('starlight-theme')) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+</script>

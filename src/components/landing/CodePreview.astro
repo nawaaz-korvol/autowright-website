@@ -1,0 +1,36 @@
+---
+---
+
+<div class="max-w-4xl mx-auto code-preview">
+  <div class="rounded-xl border border-gray-800 bg-gray-900/50 overflow-hidden shadow-2xl shadow-indigo-500/5">
+    <!-- Window header -->
+    <div class="flex items-center gap-2 px-4 py-3 bg-gray-900 border-b border-gray-800">
+      <div class="flex gap-1.5">
+        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+        <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+      </div>
+      <span class="text-gray-500 text-sm ml-2">scraper.ts</span>
+    </div>
+
+    <!-- Code content -->
+    <pre class="p-6 overflow-x-auto text-sm leading-relaxed"><code><span class="text-gray-500">// The only change: import chromium from Autowright instead of Playwright</span>
+<span class="text-purple-400">import</span> {'{'} chromium {'}'} <span class="text-purple-400">from</span> <span class="text-green-400">'@autowright/browser'</span>;
+
+<span class="text-purple-400">const</span> browser = <span class="text-purple-400">await</span> chromium.<span class="text-yellow-400">launch</span>({'{'}
+  headless: <span class="text-orange-400">true</span>,
+  autowright: {'{'}
+    scriptId: <span class="text-green-400">'loan-scraper'</span>,
+    repoUrl: <span class="text-green-400">'https://github.com/your-org/scrapers'</span>,
+    scriptPath: <span class="text-green-400">'src/loan-scraper.ts'</span>,
+  {'}'},
+{'}'});
+
+<span class="text-gray-500">// Normal Playwright from here. Capture is invisible.</span>
+<span class="text-purple-400">const</span> page = <span class="text-purple-400">await</span> browser.<span class="text-yellow-400">newPage</span>();
+<span class="text-purple-400">await</span> page.<span class="text-yellow-400">goto</span>(<span class="text-green-400">'https://portal.example.com'</span>);
+<span class="text-purple-400">await</span> page.<span class="text-yellow-400">locator</span>(<span class="text-green-400">'#login-btn'</span>).<span class="text-yellow-400">click</span>();
+<span class="text-gray-500">// ...if that selector breaks tomorrow, a PR with the fix shows up.</span>
+<span class="text-purple-400">await</span> browser.<span class="text-yellow-400">close</span>();</code></pre>
+  </div>
+</div>
